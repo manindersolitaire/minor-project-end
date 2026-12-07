@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Datatype:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&family=Playwrite+VN:wght@100..400&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+*{
+  font-family: 'Outfit', sans-serif;
+}
+
+::-webkit-scrollbar{
+  display: none;
+}
+
+@theme{
+  --color-primary : #5044E5;
+}
