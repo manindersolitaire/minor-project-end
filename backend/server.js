@@ -3,6 +3,7 @@ import 'dotenv/config.js'
 import cors from 'cors'
 import connectDB from './config/db.js'
 import adminRouter from './routes/adminRoutes.js'
+import blogRouter from './routes/blogRoutes.js'
 
 const app = express()
 // connect to MongoDB
@@ -17,6 +18,7 @@ app.get('/', (req, res) => {
 })
 
 app.use('/api/admin', adminRouter)
+app.use('/api/blogs', blogRouter)
 
 const PORT = process.env.PORT || 3000
 
