@@ -38,7 +38,11 @@ export const addBlog = async (req, res) => {
 export const getAllBlogs = async (req, res) => {
     try{
         const blogs = await Blog.find({isPublished : true})
-        res.status(200).json(blogs)
+        res.status(200).json({
+            success : true,
+            message : "All Blogs",
+            blogs
+        })
     }
     catch(error){
         console.error('Error occurred while fetching blogs:', error)

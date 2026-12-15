@@ -11,11 +11,13 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "axios": "^1.22.0",
     "moment": "^2.31.0",
     "motion": "^15.0.1",
     "quill": "^2.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-hot-toast": "^2.6.1",
     "react-router-dom": "^7.18.7",
     "tailwindcss": "^4.3.5"
   },
