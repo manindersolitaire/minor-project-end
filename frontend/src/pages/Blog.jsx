@@ -5,18 +5,34 @@ import { assets, blog_data, comments_data } from "../assets/assets";
 import Navbar from "../components/Navbar";
 import Moment from 'moment'
 import Footer from "../components/Footer";
+import axios from "axios";
+import toast from "react-hot-toast";
 
 const Blog = () => {
   const { id } = useParams();
   const [data, setData] = useState(null);
   const [comments, setComments] = useState([])
   const fetchBlogData = async () => {
-    const data = blog_data.find((item) => item._id === id);
-    setData(data);
+    try {
+      const {data} = await axios.get(`/api/blogs/${id}`)
+      data.success ? setData(data.blog) : toast.error(data.message)
+    } catch (error) {
+      toast.error(error.message)
+    }
   };
 
   const fetchComments = async() => {
-    setComments(comments_data)
+    try {
+      const {data} =  await axios.post('/api/blogs/comments', {blogId : id})
+      if(data.success){
+        setComments(data.comments)
+      }
+      else{
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error(error.message)
+    }
   }
 
 
@@ -53,6 +69,7 @@ const Blog = () => {
           <div className='mt-14 mb-10 max-w-3xl mx-auto'>
             <p className='font-semibold mb-4'>Comments ({comments.length})</p>
             <div className='flex flex-col gap-4'>
+              
                 {comments.map((item, index)=>(
                   <div key={index} className='relative bg-primary/2 border border-primary/5 max-w-xl p-4 rounded text-gray-600'>
                     <div className='flex items-center gap-2 mb-2'>
