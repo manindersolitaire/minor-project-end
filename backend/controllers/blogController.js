@@ -4,11 +4,9 @@ import Blog from "../models/Blog.js";
 import Comment from "../models/comments.js";
 export const addBlog = async (req, res) => {
   try {
-    const { title, subtitle, description, category, isPublished } = JSON.parse(
-      req.body.blog,
-    );
+    const { title, subtitle, description, category, isPublished } = JSON.parse(req.body.blog);
     const imageFile = req.file;
-    if (!title || !subtitle || !description || !category || !imageFile) {
+    if (!title || !description || !category || !imageFile) {
       return res.status(400).json({ message: "All fields are required" });
     }
     const fileBuffer = fs.readFileSync(imageFile.path);
@@ -35,7 +33,7 @@ export const addBlog = async (req, res) => {
       image,
       isPublished,
     });
-    res.status(201).json({ message: "Blog added successfully" });
+    res.status(201).json({ message: "Blog added successfully", success : true });
   } catch (error) {
     console.error("Error occurred while adding blog:", error);
     res.status(500).json({ message: "Internal server error" });
@@ -104,7 +102,7 @@ export const addComment = async (req, res) => {
   try {
     const { blog, name, content } = req.body;
     await Comment.create({ blog, name, content });
-    res.status(201).json({ message: "Comment added successfully" });
+    res.status(201).json({ message: "Comment added successfully", success : true });
   } catch (error) {
     console.error("Error occurred while adding comment:", error);
     res.status(500).json({ message: "Internal server error" });
