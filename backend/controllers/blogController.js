@@ -74,9 +74,9 @@ export const getBlogById = async (req, res) => {
 
 export const deleteBlogById = async (req, res) => {
   try {
-    const { blogId } = req.params;
+    const { blogId } = req.body
     await Blog.findByIdAndDelete(blogId);
-    res.status(200).json({ message: "Blog deleted successfully" });
+    res.status(200).json({ message: "Blog deleted successfully", success : true });
   } catch (error) {
     console.error("Error occurred while deleting blog by ID:", error);
     res.status(500).json({ message: "Internal server error" });
@@ -91,7 +91,7 @@ export const togglePublish = async (req, res) => {
     await blog.save();
     res
       .status(200)
-      .json({ message: "Blog publish status toggled successfully" });
+      .json({ message: "Blog publish status toggled successfully", success : true });
   } catch (error) {
     console.error("Error occurred while toggling blog publish status:", error);
     res.status(500).json({ message: "Internal server error" });

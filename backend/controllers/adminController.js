@@ -23,7 +23,10 @@ export const adminLogin = async (req, res) => {
 export const getAllBlogAdmin = async (req, res) => {
     try{
         const blogs = await Blog.find({}).sort({ createdAt: -1 })
-        res.status(200).json(blogs)
+        res.status(200).json({
+            success : true ,
+            blogs
+        })
     }
     catch(error){
         console.error('Error occurred while fetching all blogs:', error)
@@ -51,7 +54,10 @@ export const getDashboard =  async(req,res)=>{
           const dashboardData = {
             blogs, comments , drafts , recentBlogs
           } 
-          res.json(dashboardData)     
+          res.json({
+            success : true,
+            dashboardData
+          })     
     } catch (error) {
         res.json({
             success : false,
